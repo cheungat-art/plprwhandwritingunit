@@ -11,6 +11,8 @@ const make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [x,y] of
 const requested=new URL(location.href).searchParams.getAll('letter');
 const bookID=new URL(location.href).searchParams.get('book');
 const match=bookID&&typeof bookletGuide!=='undefined'&&own(bookletGuide,bookID)?bookletGuide[bookID]:null;
+const classicEdition=match?.[2]==='8× Practice'?'8x':match?.[2]==='3× Practice'?'3x':'standard';
+if(match?.[0]==='2E'&&$('classic-lesson'))$('classic-lesson').href='../2e-'+classicEdition+'.html';
 const heading=$('booklet-match');
 if(match&&heading){heading.hidden=false;heading.textContent='Booklet '+match[0]+' • '+match[2]+' — '+match[1]+'. Use this page to check letter formation.';}
 const hkLink=$('hk-vocab-link');if(match&&hkLink)hkLink.href='vocabulary.html?book='+encodeURIComponent(bookID);
@@ -30,7 +32,7 @@ function board(){
  }
  $('guide').replaceChildren();$('ink').replaceChildren();$('note').textContent=model?.note||(lower?'The yellow band shows small-letter height.':'The thin line shows small-letter height, not where a capital crossbar goes.');
  $('bilingual').hidden=!study[k]||study[k].approvedExisting2E;
- const old=$('classic-audio');if(old){old.hidden=!study[k]?.approvedExisting2E;old.href='../2e-standard.html?letter='+encodeURIComponent(k);}
+ const old=$('classic-audio');if(old){old.hidden=!study[k]?.approvedExisting2E;old.href='../2e-'+classicEdition+'.html?letter='+encodeURIComponent(k);}
  $('watch').disabled=!model;if(!model){text('Formation still under review.');return;}
  $('sheet').setAttribute('viewBox',model.v.join(' '));const [left,top,right,base]=model.lines;
  $('guide').append(make('rect',{x:left,y:top,width:right-left,height:base-top,fill:'#f7e8ab'}));
