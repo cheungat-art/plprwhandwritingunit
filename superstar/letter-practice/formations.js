@@ -4,7 +4,7 @@ let k='A',model=null,rows=[],raf=0,token=0,active=false,slower=false,player=null
 const phaseText={english:'Listen in English.',cantonese:'Listen in Cantonese.',silent:'Copy silently.'};
 function endVoice(){
  if(player){player.pause();player=null;}
- if($('bilingual'))$('bilingual').textContent='Play English and Cantonese';
+ if($('bilingual'))$('bilingual').textContent=(study[k]?.voice==='English only'?'Play English':'Play English and Cantonese');
  if($('cue-hk'))$('cue-hk').textContent='';
 }
 const make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [x,y] of Object.entries(a))e.setAttribute(x,y);return e;};
@@ -69,7 +69,7 @@ $('watch').onclick=()=>{if(active){stop('Stopped. Tap Watch to replay.');return;
  function tick(t){if(el!==token)return;if(draw(t-start-350)){stop('Now try the letter.');return;}raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
 };
 function drawVoice(t,d){
- const phase=t>=d.phaseMs.silent?'silent':t>=d.phaseMs.cantonese?'cantonese':'english';
+ const phase=t>=d.phaseMs.silent?'silent':d.phaseMs.cantonese!==null&&t>=d.phaseMs.cantonese?'cantonese':'english';
  let xy={x:model.dot[0],y:model.dot[1]},tip=phaseText[phase],hk='',hide=false;
  const bs=d[phase]; $('sheet').dataset.phase=phase;
  for(const [i,r] of rows.entries()){
@@ -92,7 +92,7 @@ function drawVoice(t,d){
 $('bilingual').onclick=async()=>{
  if(player){stop('Stopped.');return;}
  const d=study[k];if(!d||d.approvedExisting2E)return;
- stop();const epoch=++token,m=new Audio('bilingual-audio/'+d.audio);player=m;$('bilingual').textContent='Stop';
+ stop();const epoch=++token,m=new Audio('bilingual-audio/'+d.audio+(d.voice==='English only'?'?v=cy-only-1':''));player=m;$('bilingual').textContent='Stop';
  m.onended=()=>{if(player!==m)return;drawVoice(d.phaseMs.end,d);stop('Now try the letter.');};
  m.onerror=()=>{if(player===m)stop('Audio could not play.');};
  function tick(){if(player!==m||token!==epoch)return;drawVoice(m.currentTime*1000,d);raf=requestAnimationFrame(tick);}

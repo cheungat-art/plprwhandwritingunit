@@ -63,7 +63,7 @@ $('watch').onclick=()=>{
 $('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',String(slow));if(running){cancel();$('watch').click();}};
 // Audio clock drives the active letter; the first letter stays visible while its partner animates.
 function drawPairVoice(i,t,d){
- const phase=t>=d.phaseMs.silent?'silent':t>=d.phaseMs.cantonese?'cantonese':'english';
+ const phase=t>=d.phaseMs.silent?'silent':d.phaseMs.cantonese!==null&&t>=d.phaseMs.cantonese?'cantonese':'english';
  const bs=d[phase],side=seq[i],sheet=$('point').ownerSVGElement;
  sheet.dataset.phase=phase;sheet.dataset.case=i===0?'capital':'lowercase';
  let cursor=side.dot,hiding=false, caption=phase==='cantonese'?'聽廣東話':phase==='silent'?'Copy silently.':'Listen in English.';
@@ -89,7 +89,7 @@ $('hear-pair').onclick=async()=>{
  $('hear-pair').textContent='Stop';
  async function run(i){
   if(generation!==g)return;
-  const d=clips[i],a=new Audio('bilingual-audio/'+d.audio);voice=a;
+  const d=clips[i],a=new Audio('bilingual-audio/'+d.audio+(d.voice==='English only'?'?v=cy-only-1':''));voice=a;
   a.onended=()=>{if(g!==generation||voice!==a)return;drawPairVoice(i,d.phaseMs.end,d);if(i===0){run(1);}else{cancel('Look at both letters. Now copy them.');}};
   a.onerror=()=>{if(g===generation)cancel('Audio could not play.');};
   function f(){if(g!==generation||voice!==a)return;drawPairVoice(i,a.currentTime*1000,d);raf=requestAnimationFrame(f);}
