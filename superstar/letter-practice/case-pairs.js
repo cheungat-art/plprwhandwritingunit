@@ -7,7 +7,7 @@ function cancel(msg){if(voice){voice.pause();voice=null;}$('hear-pair').textCont
 function ink(g,k,x){
  g.replaceChildren();g.removeAttribute('transform');
  const m=models[k],scale=58/(m.lines[3]-m.lines[1]);
- const out=m.strokes.map(s=>({cue:s.cue,paths:(s.parts??[s.path]).map(v=>{
+ const out=m.strokes.map((s,i)=>({cue:s.cue||pairClip(k)?.english?.[i]?.caption||'Watch this stroke.',paths:(s.parts??[s.path]).map(v=>{
   if(typeof v==='string')return StrokeReview.attach(g,v,m.w);
   const [a,b,w,h]=v.dot,pt={x:a+w/2,y:b+h/2};const el=shape('ellipse',{cx:pt.x,cy:pt.y,rx:w/2,ry:h/2,stroke:'none',fill:'#172526'});g.append(el);return {el,n:0,pt};
  })}));
@@ -40,12 +40,20 @@ function draw(t){
  if(t>=0&&$('cue').textContent!==tip)$('cue').textContent=tip;
  return at>=0;
 }
+function pairClip(letter){
+ const d=study[letter];
+ if(!d?.approvedExisting2E)return d&&{...d,src:'bilingual-audio/'+d.audio+'?v=20261216smooth1'};
+ const legacy=typeof audioModels==='undefined'?null:audioModels[letter];
+ if(!legacy)return null;
+ const phases=(pass,i)=>legacy.beats.filter(b=>b.passName===pass&&b.segment!==null).map(b=>({startMs:b.startMs,endMs:b.endMs,caption:b.captions[i]}));
+ return {src:'../'+legacy.recording,phaseMs:{english:legacy.clockMs.English,cantonese:legacy.clockMs.Cantonese,silent:legacy.clockMs.SilentCopy,end:legacy.clockMs.End},english:phases('en-GB',0),cantonese:phases('yue-HK',1),silent:phases('silent',0)};
+}
 function setup(ch,focus=false){
  cancel();key=ch;
  const url=new URL(location.href);url.searchParams.set('letter',key);history.replaceState(null,'',url);
  const sm=key.toLowerCase();$('big').textContent='Capital '+key;$('little').textContent='Lowercase '+sm;
  seq=[ink($('first'),key,164),ink($('second'),sm,396)];
- $('hear-pair').hidden=!(study[key]&&!study[key].approvedExisting2E&&study[sm]&&!study[sm].approvedExisting2E);
+ $('hear-pair').hidden=!(pairClip(key)&&pairClip(sm));
  const old=$('classic-pair-audio');if(old){old.hidden=!study[sm]?.approvedExisting2E;old.href='../2e-standard.html?letter='+encodeURIComponent(sm);}
  $('pairs').replaceChildren();
  for(const q of letters){
@@ -84,12 +92,13 @@ function drawPairVoice(i,t,d){
 }
 $('hear-pair').onclick=async()=>{
  if(voice){cancel('Stopped.');return;}
- cancel();draw(-1);const g=++generation;const clips=[study[key],study[key.toLowerCase()]];
- if(clips.some(x=>!x||x.approvedExisting2E))return;
+ cancel();draw(-1);const g=++generation;const clips=[pairClip(key),pairClip(key.toLowerCase())];
+ if(clips.some(x=>!x))return;
  $('hear-pair').textContent='Stop';
+ const a=new Audio();
  async function run(i){
   if(generation!==g)return;
-  const d=clips[i],a=new Audio('bilingual-audio/'+d.audio+'?v=20261216smooth1');voice=a;
+  const d=clips[i];voice=a;a.src=d.src;
   a.onended=()=>{if(g!==generation||voice!==a)return;drawPairVoice(i,d.phaseMs.end,d);if(i===0){run(1);}else{cancel('Look at both letters. Now copy them.');}};
   a.onerror=()=>{if(g===generation)cancel('Audio could not play.');};
   function f(){if(g!==generation||voice!==a)return;drawPairVoice(i,a.currentTime*1000,d);raf=requestAnimationFrame(f);}

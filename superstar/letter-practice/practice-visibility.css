@@ -92,3 +92,11 @@
  .visibility-single .grid button,.visibility-single .tab button{min-height:44px}
  .visibility-practice #cue{font-size:clamp(1rem,1.84vw,1.4rem);min-height:2.25em}
 }
+
+.skip-practice:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-practice:focus{position:fixed;z-index:4;top:8px;left:8px;padding:12px;background:white;font-size:20px}
+@media (max-width:650px) and (orientation:portrait){
+ .visibility-single .board #letter-title{grid-row:1}
+ .visibility-single .board .actions{grid-row:2}
+ .visibility-single .board svg{grid-row:3}
+}

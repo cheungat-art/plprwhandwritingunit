@@ -2,11 +2,14 @@
 const letters=new URL(location.href).searchParams.getAll('letter'),letter=letters.length===1&&Object.hasOwn(audioModels,letters[0])?letters[0]:'a',model=audioModels[letter],$=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 document.querySelectorAll('[data-letter]').forEach(a=>{if(a.dataset.letter===letter)a.setAttribute('aria-current','page');});
 const node=(name,attrs)=>{const n=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+const announce=(message,lang='en-GB')=>{const status=$('lesson-status');if(!status||!message||(status.lang===lang&&status.textContent===message))return;status.lang=lang;status.textContent=message;};
+$('guides').ownerSVGElement.setAttribute('aria-label','Watch lowercase '+letter+' being written');
+$('print-guides').ownerSVGElement.setAttribute('aria-label','Finished lowercase '+letter+' handwriting model');
 const g=model.geometry;
 const b=g.guide;
 for(const guide of [$('guides'),$('print-guides')]){
  guide.append(node('rect',{x:b.x,y:b.bodyTop,width:b.right-b.x,height:b.baseline-b.bodyTop,fill:'#f7e8ab'}));
- for(const y of [b.bodyTop,b.baseline])guide.append(node('path',{d:'M'+b.x+' '+y+' H'+b.right,stroke:y===b.baseline?'#192526':'#a29678','stroke-width':y===b.baseline?1.5:.8}));
+ for(const y of [b.bodyTop,b.baseline])guide.append(node('path',{d:'M'+b.x+' '+y+' H'+b.right,stroke:y===b.baseline?'#192526':'#746746','stroke-width':y===b.baseline?1.5:1.15}));
 }
 const paths=g.paths.map(d=>node('path',{d}));$('ink').append(...paths);
 $('printed').append(...g.paths.filter((_,i)=>i!==g.holdOnlySegment).map(d=>node('path',{d})));
@@ -27,8 +30,9 @@ function draw(ms){
  $('dot').setAttribute('cx',xy.x);$('dot').setAttribute('cy',xy.y);
  if($('en').textContent!==pair[0])$('en').textContent=pair[0];
  if($('hk').textContent!==pair[1])$('hk').textContent=pair[1];
+ if(playing)announce(pass==='yue-HK'?pair[1]:pair[0],pass==='yue-HK'?'yue-Hant-HK':'en-GB');
 }
-function stop(msg){gen++;playing=false;audio.pause();cancelAnimationFrame(raf);$('play').textContent='Watch and listen';if(msg)$('en').textContent=msg;}
+function stop(msg){gen++;playing=false;audio.pause();cancelAnimationFrame(raf);$('play').textContent='Watch and listen';if(msg){$('en').textContent=msg;announce(msg);}}
 $('play').onclick=async()=>{
  if(playing){stop('Stopped.');return;}
  const token=++gen;playing=true;audio.currentTime=0;draw(0);$('play').textContent='Stop';

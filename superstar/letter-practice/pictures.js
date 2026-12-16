@@ -10,12 +10,14 @@ function stopAudio(text=''){
  by('picture-copy').classList.remove('copy-active');
  if(activeAudio){activeAudio.pause();activeAudio=null;}
  by('hear').textContent='Hear it'; by('voice-status').textContent=text;
+ by('reveal-copy').disabled=false;
 }
 by('hear').onclick=async()=>{
  if(activeAudio){stopAudio('Stopped.');return;}
  if(!cue)return;
  const local=cue, copy=modelVisible?model:null;const a=new Audio('vocab/'+(copy?.track||local.file));activeAudio=a;
  by('hear').textContent='Stop';by('voice-status').textContent='English';
+ by('reveal-copy').disabled=true;
  a.ontimeupdate=()=>{
  if(activeAudio!==a)return;
  const replay=copy?.mode==='after' && a.currentTime>=copy.copyAt;
