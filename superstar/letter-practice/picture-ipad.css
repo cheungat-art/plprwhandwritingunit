@@ -41,3 +41,11 @@ main.gallery>p:last-child{font-size:.67rem}
  nav button{padding-inline:.55em}
  footer{align-items:flex-start}
 }
+
+/* The illustrated meaning and the printed handwriting stay separate. */
+.picture-copy{display:grid;place-items:center;min-height:clamp(100px,23svh,260px);padding:8px;background:#fff;border:2px solid #adc0ae;border-radius:12px}
+.picture-copy img{max-width:100%;max-height:clamp(100px,27svh,250px);width:100%;height:auto;object-fit:contain;display:block}
+.picture-copy.copy-active{outline:4px solid #9c6c05;outline-offset:3px}
+.gallery .picture-caption{font-size:clamp(1.03rem,2.2vw,1.55rem);font-weight:750}
+.gallery .lesson-focus{gap:8px}.gallery .audio-row{min-height:62px}
+@media(max-width:700px) and (orientation:portrait){.picture-copy{min-height:100px}.picture-copy img{max-height:190px}.gallery .audio-row{min-height:52px}}
