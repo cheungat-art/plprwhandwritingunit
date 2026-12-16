@@ -1,0 +1,4 @@
+ .school-brand{display:flex;justify-content:flex-end;align-items:center;gap:5px;font:500 .58rem/1.18 system-ui,sans-serif;color:#324344;text-align:right;margin:.3rem 0 0;min-height:17px}
+ .school-brand img{flex:0 0 17px;display:block;width:17px;height:17px;object-fit:contain}
+ .school-brand span{max-width:calc(100% - 23px);overflow-wrap:anywhere}
+ @media (max-height:350px) and (orientation:landscape){.school-brand{margin:.12rem 0 0;min-height:15px}.school-brand img{width:15px;height:15px;flex-basis:15px}}
