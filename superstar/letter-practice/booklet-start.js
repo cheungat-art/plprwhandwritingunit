@@ -26,6 +26,14 @@
  };
  el('booklet-task').textContent=examples?(code.startsWith('1I')||code.startsWith('1J')?'Choose the number on your workbook page. Watch it, then try it on paper.':'Choose the path on your workbook page. Watch it, then try it on paper.'):copyPrompt[code]||(anyPictures?'Look at a workbook picture, then find the matching task in your booklet.':'Open your booklet and look at the example above the writing row.');
  if(anyPictures){const a=el('matching-pictures');a.href='pictures.html?book='+encodeURIComponent(key);a.hidden=false;}
+ const learningLinks={
+  '1H':[['match','Find matching letters']],
+  '3K':[['early-zero','Practise zero']],
+  '5K':[['number-practice','Build the numbers'],['metric','Metric distances'],['hk-money','Hong Kong prices'],['world-money','World money signs']]
+ };
+ for(const [part,label] of learningLinks[code]||[]){
+  const a=document.createElement('a');a.textContent=label;a.href='curriculum.html?part='+part;el('booklet-actions').append(a);
+ }
  if(['5A','5F','3J'].includes(code)){const a=el('matching-signs');a.href='vocabulary.html?book='+encodeURIComponent(key);a.hidden=false;}
  el('show-letters').onclick=()=>{
   // Keep the workbook identity, but only show letter formation after an explicit choice.

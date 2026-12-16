@@ -1,0 +1,12 @@
+:root{font:clamp(16px,2.15vw,23px)/1.23 system-ui,sans-serif;background:#fffdf7;color:#142e27}
+*{box-sizing:border-box}body{margin:0}main{min-height:100svh;display:flex;flex-direction:column;gap:10px;padding:clamp(10px,2vw,22px);max-width:1400px;margin:auto}
+header{display:flex;gap:18px;align-items:center}header a{color:#174b40;font-weight:750;min-height:48px;display:grid;place-content:center}h1,p{margin:0}h1{font-size:clamp(1.45rem,3vw,2.25rem)}small{font-weight:700;font-size:.7em;letter-spacing:.06em}
+#lesson{flex:1;min-height:0;border:2px solid #58716a;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-content:center;align-items:center;padding:clamp(10px,1.6vw,20px);background:#f3f8ef}
+#picture,#model{min-width:0;display:grid;gap:8px;text-align:center;justify-items:stretch}#picture svg,#model svg{max-height:49svh;width:100%}#model{background:white;border-radius:12px;padding:8px}#picture img{width:100%;height:min(40svh,360px);object-fit:contain}
+#message{min-height:1.25em;font-weight:750}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;text-align:center}
+button{font:inherit;font-weight:800;min-height:52px;border:2px solid #1b5144;border-radius:10px;background:#fff;color:#173a34;padding:.32em .8em}button:disabled{opacity:.55}button:focus-visible,a:focus-visible{outline:4px solid #2358d7;outline-offset:3px}#choices{display:flex;justify-content:center;gap:10px}#choices button{min-width:32%}#choices button svg{width:100%;max-height:100px}.active{background:#ffe596}.price{font-size:clamp(3rem,12vw,8rem);font-weight:850}.descriptor{font-size:clamp(1.1rem,2.9vw,1.95rem);font-weight:800}.practice-tag{border:3px solid #6d5430;background:#fff1ce;border-radius:12px;padding:1rem .5rem;align-self:center}
+@media(orientation:landscape) and (min-width:800px) and (min-height:540px){main{height:100svh}#lesson{overflow:visible}}
+@media(max-width:650px){#lesson{grid-template-columns:1fr}#picture svg,#picture img{max-height:24svh}#model svg{max-height:28svh}header{gap:10px}header a{font-size:.85rem}}
+[hidden]{display:none!important}
+
+#say{align-self:center;background:#184d40;color:#fff;min-width:185px}

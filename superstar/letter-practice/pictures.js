@@ -44,10 +44,17 @@ function draw(){
  const img=by('picture-copy-model');
  if(model){img.src=model.image;img.alt='Handwriting model: '+model.text;}else{img.removeAttribute('src');img.alt='';}
  by('reveal-copy').onclick=()=>{modelVisible=true;by('picture-copy').hidden=false;by('reveal-copy').hidden=true;};
- by('art').src='pictures/'+asset+'.jpg';by('art').alt=caption;
- by('caption').textContent=caption;by('credit').hidden=asset!=='hk-island';
+ if(matches[0]==='5F'&&Number(page)>=12){
+  by('credit').hidden=false;
+  const ch=Number(page)===12?['MeTRoHK / Wikimedia Commons / public domain','https://commons.wikimedia.org/wiki/File:Lai_King_Station_Name_Zoomed.jpg']:['SATEPWLNAO HOOMA / Wikimedia Commons / CC0','https://commons.wikimedia.org/wiki/File:HK_KTD_Tsing_Yi_MTR_Station_name_sign_n_concourse_November_2026_N13P_01.jpg'];
+  const a=document.createElement('a');a.textContent=ch[0];a.href=ch[1];by('credit').replaceChildren('Photo: ',a);
+ }else if(asset==='hk-island'){
+  const a=document.createElement('a');a.textContent='Benlisquare / Wikimedia Commons / CC BY-SA 4.0';a.href='https://commons.wikimedia.org/wiki/File:View_of_Victoria_Haŗbour_from_Tsim_Sha_Tsui.jpg'.replace('Haŗbour','Harbour');by('credit').replaceChildren('Photo: ',a,' (resized).');by('credit').hidden=false;
+ }else by('credit').hidden=true;
+ by('art').src='pictures/'+asset+(asset.endsWith('.webp')?'':'.jpg');by('art').alt=caption;
+ by('caption').textContent=caption;
  by('prev').disabled=i===0;by('next').disabled=i===cards.length-1;
- by('status').textContent='Picture '+(i+1)+' of '+cards.length+' • Standard page '+page;
+ by('status').textContent='Picture '+(i+1)+' of '+cards.length+' • Standard page '+Math.floor(Number(page));
 }
 by('prev').onclick=()=>{if(i>0){i--;draw();}};
 by('next').onclick=()=>{if(i+1<cards.length){i++;draw();}};
