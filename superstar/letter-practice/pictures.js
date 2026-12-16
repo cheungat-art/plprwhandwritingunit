@@ -5,12 +5,30 @@ const title=matches?matches[0]+' • '+matches[2]+' — '+matches[1]:'';
 by('booklet').textContent=title;
 if(matches)by('back').href='./?book='+encodeURIComponent(key);
 const cards=Object.entries(matches&&Object.hasOwn(pictureData,matches[0])?pictureData[matches[0]]:{}).sort((a,b)=>Number(a[0])-Number(b[0]));
-let i=0;
+let i=0, activeAudio=null, cue=null;
+function stopAudio(text=''){
+ if(activeAudio){activeAudio.pause();activeAudio=null;}
+ by('hear').textContent='Hear it'; by('voice-status').textContent=text;
+}
+by('hear').onclick=async()=>{
+ if(activeAudio){stopAudio('Stopped.');return;}
+ if(!cue)return;
+ const local=cue;const a=new Audio('vocab/'+local.file);activeAudio=a;
+ by('hear').textContent='Stop';by('voice-status').textContent='English';
+ a.ontimeupdate=()=>{if(activeAudio===a&&a.currentTime>=local.cantoneseAt)by('voice-status').textContent='Cantonese';};
+ a.onended=()=>{if(activeAudio===a)stopAudio('Your turn. Write in your workbook.');};
+ a.onerror=()=>{if(activeAudio===a)stopAudio('Recording could not play.');};
+ try{await a.play();}catch{if(activeAudio===a)stopAudio('Recording could not play.');}
+};
+window.addEventListener('pagehide',()=>stopAudio());
 const initial=Number(query.get('page'));if(initial>0){const ix=cards.findIndex(r=>Number(r[0])===initial);if(ix>=0)i=ix;}
 function draw(){
  if(!cards.length){by('empty').hidden=false;return;}
  by('cards').hidden=false;
  const [page,[asset,caption]]=cards[i];
+ stopAudio();
+ cue=galleryAudio[galleryVocab[matches[0]+':'+page]]||null;
+ by('hear').hidden=!cue;
  by('art').src='pictures/'+asset+'.jpg';by('art').alt=caption;
  by('caption').textContent=caption;by('credit').hidden=asset!=='hk-island';
  by('prev').disabled=i===0;by('next').disabled=i===cards.length-1;
