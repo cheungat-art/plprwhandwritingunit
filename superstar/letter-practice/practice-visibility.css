@@ -1,0 +1,94 @@
+/* Bigger models and clear controls, without changing stroke geometry or audio. */
+.visibility-practice{--ink:#152623;--accent:#174a40;--rule:#536960;--highlight:#ffe496;--page:#fffdf8;color:var(--ink);background:var(--page);font-size:clamp(16px,1.85vw,21px);font-weight:600}
+.visibility-practice *{min-width:0}
+.visibility-practice [hidden]{display:none!important}
+.visibility-practice main{width:100%;max-width:none;min-height:100svh;padding:clamp(10px,1.55vw,22px);gap:10px;display:flex;flex-direction:column}
+.visibility-practice header{display:block}
+.visibility-practice header small{font-size:clamp(.72rem,1.4vw,1rem);color:#35594e;letter-spacing:.05em}
+.visibility-practice h1{font-size:clamp(1.55rem,3vw,2.6rem);font-weight:850;line-height:1.1}
+.visibility-practice #booklet-match{font-size:clamp(.85rem,1.5vw,1.09rem);line-height:1.25}
+.visibility-practice header a{display:inline-flex;align-items:center;min-height:44px;padding-right:.65rem;color:#164b41}
+.visibility-practice .letter-picker{display:grid;gap:8px;align-content:start}
+.visibility-practice #letter-tools{display:grid;gap:10px}
+.visibility-practice .tab,.visibility-practice .grid,.visibility-practice #pairs{gap:6px}
+.visibility-practice button,.visibility-practice .actions a,.visibility-practice .controls a,.visibility-practice #booklet-actions a{border:2px solid var(--accent);background:#fff;color:var(--ink);border-radius:10px;font:inherit;font-weight:800;min-height:48px;line-height:1.15}
+.visibility-practice .actions a,.visibility-practice .controls a,.visibility-practice #booklet-actions a{display:inline-flex;align-items:center;justify-content:center;padding:.32rem .7rem;text-decoration:underline;text-underline-offset:3px;text-align:center}
+.visibility-practice .tab button,.visibility-practice .grid button{padding:0}
+.visibility-practice #watch,.visibility-practice #demo-watch{background:var(--accent);color:#fff}
+.visibility-practice button[aria-pressed=true]{background:var(--highlight);border-color:#634704}
+.visibility-practice button:focus-visible,.visibility-practice a:focus-visible{outline:4px solid #245ad1;outline-offset:2px}
+.visibility-practice .board{border:2px solid var(--rule);background:#fff;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px clamp(6px,1.1vw,16px)}
+.visibility-practice .board svg{width:100%;max-width:none;height:clamp(225px,43svh,460px)}
+.visibility-practice #letter-title,.visibility-practice .names{font-weight:850;font-size:clamp(1.15rem,2.15vw,1.8rem);line-height:1.16;text-align:center}
+.visibility-practice #cue{font-size:clamp(1rem,2.05vw,1.65rem);font-weight:800;line-height:1.2;min-height:2.4em;display:grid;align-content:center}
+.visibility-practice #cue-hk{font-size:clamp(1rem,2.1vw,1.65rem);color:var(--ink);font-weight:750;line-height:1.12;min-height:1.12em}
+.visibility-practice .notes,.visibility-practice .note{color:#304a41;font-size:clamp(.84rem,1.4vw,1.02rem);min-height:0}
+.visibility-practice .audio-credit{font-size:clamp(.68rem,1.15vw,.87rem);line-height:1.2}
+.visibility-practice .actions,.visibility-practice .controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0}
+.visibility-practice .actions button,.visibility-practice .controls button{padding:.38rem clamp(.45rem,1.35vw,1rem)}
+.visibility-practice footer{margin-top:auto;font-size:clamp(.72rem,1.21vw,.9rem);line-height:1.2;gap:7px;flex-wrap:wrap}
+.visibility-practice footer img{width:20px;height:20px;vertical-align:middle}
+.visibility-practice footer a{display:inline-flex;align-items:center;min-height:38px}
+.visibility-practice #guide path[stroke="#a29678"],.visibility-practice #paper>path[stroke="#a29678"]{stroke:#6c5b34;stroke-width:1.2}
+.visibility-practice #guide rect,.visibility-practice #paper>rect{fill:#ffe7a5}
+.visibility-practice #booklet-start{display:flex;flex-direction:column;gap:9px;border-color:var(--rule);background:#fff}
+.visibility-practice #booklet-task{font-size:clamp(1.12rem,2.5vw,1.85rem);font-weight:800;line-height:1.23;max-width:40ch}
+.visibility-practice #booklet-actions,.visibility-practice #demo-picks{margin:5px 0}
+.visibility-practice #booklet-demo{height:clamp(230px,50svh,550px)}
+.visibility-pairs .names{width:88%}
+.visibility-pairs .board svg{height:clamp(185px,40svh,470px)}
+@media(orientation:landscape) and (min-width:800px) and (min-height:550px){
+ .visibility-practice main{padding:10px 14px;gap:7px}
+ .visibility-practice #letter-tools{grid-template-columns:minmax(270px,27%) minmax(0,1fr);align-items:stretch;flex:1 0 auto}
+ .visibility-practice .letter-picker{padding:9px;border:2px solid #a8b7b1;border-radius:14px;background:#fff;grid-template-columns:minmax(0,1fr)}
+ .visibility-practice .letter-picker .tab{grid-template-columns:minmax(0,1fr)}
+ .visibility-practice .grid button{font-size:clamp(19px,2.3vw,32px)}
+ .visibility-practice .letter-picker .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .visibility-practice .board svg{height:clamp(255px,calc(100svh - 270px),630px)}
+ .visibility-practice .board #cue{max-width:39ch}
+ .visibility-practice .board #cue-hk:empty{display:none}
+ .visibility-practice .board .actions button,.visibility-practice .board .actions a,.visibility-practice .board .controls button,.visibility-practice .board .controls a{min-height:52px}
+ .visibility-pairs #pairs{grid-template-columns:repeat(13,minmax(0,1fr))}
+ .visibility-pairs .board{flex:1 0 auto}
+ .visibility-pairs .board svg{height:clamp(210px,calc(100svh - 344px),470px)}
+ .visibility-pairs .names{width:min(100%,880px)}
+}
+@media(orientation:landscape) and (max-height:680px) and (min-width:800px){
+ .visibility-practice main{gap:5px;padding:8px 11px}
+ .visibility-practice .board{gap:3px;padding:5px 8px}
+ .visibility-practice .board svg{height:clamp(210px,calc(100svh - 270px),390px)}
+ .visibility-pairs .board svg{height:clamp(165px,calc(100svh - 355px),330px)}
+ .visibility-practice .grid button{min-height:43px}
+ .visibility-practice footer a{min-height:32px}
+}
+@media(max-width:650px){
+ .visibility-practice .grid,.visibility-practice #pairs{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .visibility-practice .grid button{min-height:45px}
+ .visibility-practice .board svg{height:clamp(180px,34svh,315px)}
+ .visibility-pairs .board svg{height:clamp(145px,29svh,240px)}
+}
+.visibility-single .practice-tips{display:grid;gap:5px;color:#304a41;padding:5px 4px 1px}
+.visibility-single .practice-tips p{text-align:left}
+@media(orientation:landscape) and (min-width:800px) and (min-height:550px){
+ .visibility-practice main{height:100svh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ .visibility-practice #letter-tools,.visibility-practice .board{min-height:0}
+ .visibility-single .board{grid-template-rows:auto minmax(0,1fr) auto auto auto}
+ .visibility-single .board svg,.visibility-pairs .board svg{height:100%;min-height:0;max-height:none}
+ .visibility-single .board #cue-hk:empty{display:block;min-height:1.15em}
+ .visibility-single .letter-picker{min-height:0;max-height:100%;overflow:auto;padding:8px}
+ .visibility-single .letter-picker .tab{grid-template-columns:1fr 1fr}
+ .visibility-single .tab button{min-height:48px;font-size:clamp(.83rem,1.5vw,1.08rem);padding:.2rem .25rem}
+ .visibility-single .grid button{min-height:48px}
+ .visibility-practice #booklet-start{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px 18px}
+ .visibility-practice #practice-choices{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
+ .visibility-practice #booklet-demo{height:100%;min-height:0;margin:0}
+ .visibility-practice #booklet-actions a,.visibility-practice #show-letters{font-size:clamp(1.15rem,2.1vw,1.6rem);padding:.65rem 1rem;min-height:54px}
+ .visibility-practice #booklet-start:not(:has(#practice-choices:not([hidden]))){grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center}
+ .visibility-pairs main{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+ .visibility-pairs .board{grid-template-rows:auto minmax(0,1fr) auto auto auto}
+ .visibility-pairs .notes{text-align:center}
+}
+@media(orientation:landscape) and (min-width:800px) and (max-height:680px){
+ .visibility-single .grid button,.visibility-single .tab button{min-height:44px}
+ .visibility-practice #cue{font-size:clamp(1rem,1.84vw,1.4rem);min-height:2.25em}
+}

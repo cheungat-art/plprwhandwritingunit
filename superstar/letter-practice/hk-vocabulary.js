@@ -25,13 +25,15 @@ $('play').onclick=async()=>{
  const c=hkVocab[at];if(!c.track)return;
  const a=new Audio('vocab/'+c.track);
  audio=a;$('play').textContent='Stop';$('phase').textContent='English';
+ if(c.emphasis==='first')$('model').classList.add('copy-highlight');
  a.ontimeupdate=()=>{
   if(audio!==a)return;
   const copying=Number.isFinite(c.copyAt)&&a.currentTime>=c.copyAt;
-  $('model').classList.toggle('copy-highlight',copying);
+  const matchesEnglish=c.emphasis==='first'&&a.currentTime<c.clock;
+  $('model').classList.toggle('copy-highlight', copying||matchesEnglish);
   $('phase').textContent=copying?'Copy these words':a.currentTime>=c.clock?'Cantonese':'English';
  };
- a.onended=()=>{if(audio===a)end('Your turn. Copy the English.');};
+ a.onended=()=>{if(audio===a){end('Your turn. Copy the English.');if(c.emphasis==='first')$('model').classList.add('copy-highlight');}};
  a.onerror=()=>{if(audio===a)end('Recording could not play.');};
  try{await a.play();}catch{if(audio===a)end('Recording could not play.');}
 };
