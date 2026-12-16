@@ -28,9 +28,13 @@ function board(){
 }
 function draw(now){
  let xy={x:model.dot[0],y:model.dot[1]},message='Start at the dot.';
- const beat=slower?1460:970, ink=beat-190;
+ const beat=slower?1460:970, ink=beat-190; let lift=false;
+ const start=r=>r?.parts.find(p=>p.n>0)?.el.getPointAtLength(0)??r?.parts.find(p=>p.p)?.p;
+ const end=r=>{const p=r?.parts.at(-1);return p?.n?p.el.getPointAtLength(p.n):p?.p;};
  for(const [i,row] of rows.entries()){
-  const t=now-i*beat;const percent=Math.max(0,Math.min(t/ink,1)),total=row.parts.reduce((s,p)=>s+p.n,0);let left=percent*total;
+  const t=now-i*beat;const a=end(row),b=start(rows[i+1]);
+  if(t>=ink&&t<beat&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
+  const percent=Math.max(0,Math.min(t/ink,1)),total=row.parts.reduce((s,p)=>s+p.n,0);let left=percent*total;
   if(t>=0)message=row.cue;
   for(const p of row.parts){
    const shown=p.n?Math.max(0,Math.min(left,p.n)):0;
@@ -38,6 +42,7 @@ function draw(now){
    if(p.n){p.el.style.strokeDashoffset=String(p.n-shown);if(shown>0)xy=p.el.getPointAtLength(shown);left-=shown;}else if(p.p&&percent>=.65)xy=p.p;
   }
  }
+ $('point').style.visibility=lift?'hidden':'visible';
  $('point').setAttribute('cx',xy.x);$('point').setAttribute('cy',xy.y);
  if(now>=0)text(message);
  return now>=rows.length*beat+220;

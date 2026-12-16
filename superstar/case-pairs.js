@@ -17,11 +17,15 @@ function ink(g,k,x){
  return {out,screen,dot:screen({x:m.dot[0],y:m.dot[1]})};
 }
 function draw(t){
- const span=slow?1450:955,beat=span-170;let cursor=seq[0].dot,tip='Watch the capital first.',at=t;
+ const span=slow?1450:955,beat=span-170;let cursor=seq[0].dot,tip='Watch the capital first.',at=t,lift=false;
+ const start=r=>r?.paths.find(p=>p.n>0)?.el.getPointAtLength(0)??r?.paths.find(p=>p.pt)?.pt;
+ const end=r=>{const p=r?.paths.at(-1);return p?.n?p.el.getPointAtLength(p.n):p?.pt;};
  for(const [idx,r] of seq.entries()){
   if(at>=0&&idx===1)cursor=r.dot;
   for(const [i,s] of r.out.entries()){
-   const z=at-i*span,p=Math.min(1,Math.max(0,z/beat));if(z>=0)tip=(idx===0?'Capital: ':'Lowercase: ')+s.cue;
+   const z=at-i*span,a=end(s),b=start(r.out[i+1]);
+   if(z>=beat&&z<span&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
+   const p=Math.min(1,Math.max(0,z/beat));if(z>=0)tip=(idx===0?'Capital: ':'Lowercase: ')+s.cue;
    let remaining=p*s.paths.reduce((a,b)=>a+b.n,0);
    for(const {el,n,pt} of s.paths){
     const visible=n?Math.min(n,Math.max(0,remaining)):0;
@@ -32,6 +36,7 @@ function draw(t){
   }
   at-=r.out.length*span+350;
  }
+ $('point').style.visibility=lift?'hidden':'visible';
  $('point').setAttribute('cx',cursor.x);$('point').setAttribute('cy',cursor.y);
  if(t>=0&&$('cue').textContent!==tip)$('cue').textContent=tip;
  return at>=0;
