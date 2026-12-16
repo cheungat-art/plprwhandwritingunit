@@ -8,33 +8,32 @@ function ink(g,k,x){
  g.replaceChildren();g.removeAttribute('transform');
  const m=models[k],scale=58/(m.lines[3]-m.lines[1]);
  const out=m.strokes.map(s=>({cue:s.cue,paths:(s.parts??[s.path]).map(v=>{
-  if(typeof v==='string'){const el=shape('path',{d:v,'stroke-width':m.w});g.append(el);const n=el.getTotalLength();el.style.strokeDasharray=n+' '+n;return {el,n};}
+  if(typeof v==='string')return StrokeReview.attach(g,v,m.w);
   const [a,b,w,h]=v.dot,pt={x:a+w/2,y:b+h/2};const el=shape('ellipse',{cx:pt.x,cy:pt.y,rx:w/2,ry:h/2,stroke:'none',fill:'#172526'});g.append(el);return {el,n:0,pt};
  })}));
  const b=g.getBBox(),dx=x-(b.x+b.width/2)*scale,dy=164-m.lines[3]*scale;
  g.setAttribute('transform',`translate(${dx} ${dy}) scale(${scale})`);
  const screen=p=>({x:dx+p.x*scale,y:dy+p.y*scale});
- return {out,screen,dot:screen({x:m.dot[0],y:m.dot[1]})};
+ return {out,screen,height:m.lines[3]-m.lines[1],dot:screen({x:m.dot[0],y:m.dot[1]})};
 }
 function draw(t){
- const span=slow?1450:955,beat=span-170;let cursor=seq[0].dot,tip='Watch the capital first.',at=t,lift=false;
- const start=r=>r?.paths.find(p=>p.n>0)?.el.getPointAtLength(0)??r?.paths.find(p=>p.pt)?.pt;
- const end=r=>{const p=r?.paths.at(-1);return p?.n?p.el.getPointAtLength(p.n):p?.pt;};
+ const factor=slow?1.6:1,gap=210*factor;let cursor=seq[0].dot,tip='Watch the capital first.',at=t,lift=false;
+ const start=r=>r?.paths.find(p=>p.n>0)?.start??r?.paths.find(p=>p.pt)?.pt;
+ const end=r=>{const p=r?.paths.at(-1);return p?.n?p.end:p?.pt;};
  for(const [idx,r] of seq.entries()){
   if(at>=0&&idx===1)cursor=r.dot;
   for(const [i,s] of r.out.entries()){
-   const z=at-i*span,a=end(s),b=start(r.out[i+1]);
-   if(z>=beat&&z<span&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
-   const p=Math.min(1,Math.max(0,z/beat));if(z>=0)tip=(idx===0?'Capital: ':'Lowercase: ')+s.cue;
-   let remaining=p*s.paths.reduce((a,b)=>a+b.n,0);
-   for(const {el,n,pt} of s.paths){
-    const visible=n?Math.min(n,Math.max(0,remaining)):0;
-    el.style.visibility=(n?visible>0:p>=.65)?'visible':'hidden';
-    if(n){el.style.strokeDashoffset=String(n-visible);if(visible>0)cursor=r.screen(el.getPointAtLength(visible));remaining-=visible;}
-    else if(pt&&p>=.65)cursor=r.screen(pt);
+   const total=s.paths.reduce((a,b)=>a+b.n,0),ink=StrokeReview.tempo(total,r.height)*factor;
+   const z=at,a=end(s),b=start(r.out[i+1]);at-=ink+gap;
+   if(z>=ink&&z<ink+gap&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
+   const p=Math.min(1,Math.max(0,z/ink));if(z>=0)tip=(idx===0?'Capital: ':'Lowercase: ')+s.cue;
+   let remaining=p*total;
+   for(const v of s.paths){
+    const visible=v.n?Math.min(v.n,Math.max(0,remaining)):0;
+    if(v.paint){const atp=v.paint(visible);if(atp)cursor=r.screen(atp);remaining-=visible;}else if(v.pt){v.el.style.visibility=p>=.65?'visible':'hidden';if(p>=.65)cursor=r.screen(v.pt);}
    }
   }
-  at-=r.out.length*span+350;
+  at-=350;
  }
  $('point').style.visibility=lift?'hidden':'visible';
  $('point').setAttribute('cx',cursor.x);$('point').setAttribute('cy',cursor.y);

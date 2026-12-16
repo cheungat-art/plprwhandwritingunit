@@ -21,31 +21,31 @@ function board(){
  $('guide').append(make('rect',{x:left,y:top,width:right-left,height:base-top,fill:'#f7e8ab'}));
  for(const y of [top,base])$('guide').append(make('path',{d:`M${left} ${y} H${right}`,stroke:y===base?'#192526':'#a29678','stroke-width':y===base?1.4:.8}));
  rows=model.strokes.map(s=>({cue:s.cue,parts:(s.parts??[s.path]).map(v=>{
-  let el;if(typeof v==='string'){el=make('path',{d:v,'stroke-width':model.w});$('ink').append(el);const n=el.getTotalLength();el.style.strokeDasharray=n+' '+n;return {el,n};}
+  let el;if(typeof v==='string')return StrokeReview.attach($('ink'),v,model.w);
   const [x,y,w,h]=v.dot;el=make('ellipse',{cx:x+w/2,cy:y+h/2,rx:w/2,ry:h/2,fill:'#172526',stroke:'none'});$('ink').append(el);return {el,n:0,p:{x:x+w/2,y:y+h/2}};
  })}));
  draw(-1);
 }
 function draw(now){
  let xy={x:model.dot[0],y:model.dot[1]},message='Start at the dot.';
- const beat=slower?1460:970, ink=beat-190; let lift=false;
- const start=r=>r?.parts.find(p=>p.n>0)?.el.getPointAtLength(0)??r?.parts.find(p=>p.p)?.p;
- const end=r=>{const p=r?.parts.at(-1);return p?.n?p.el.getPointAtLength(p.n):p?.p;};
+ const factor=slower?1.6:1, gap=210*factor;let lift=false, clock=now;
+ const start=r=>r?.parts.find(p=>p.n>0)?.start??r?.parts.find(p=>p.p)?.p;
+ const end=r=>{const p=r?.parts.at(-1);return p?.n?p.end:p?.p;};
  for(const [i,row] of rows.entries()){
-  const t=now-i*beat;const a=end(row),b=start(rows[i+1]);
-  if(t>=ink&&t<beat&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
-  const percent=Math.max(0,Math.min(t/ink,1)),total=row.parts.reduce((s,p)=>s+p.n,0);let left=percent*total;
+  const total=row.parts.reduce((n,p)=>n+p.n,0), ink=StrokeReview.tempo(total,model.lines[3]-model.lines[1])*factor;
+  const t=clock,a=end(row),b=start(rows[i+1]);clock-=ink+gap;
+  if(t>=ink&&t<ink+gap&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>1.2)lift=true;
+  const percent=Math.max(0,Math.min(t/ink,1));let left=percent*total;
   if(t>=0)message=row.cue;
   for(const p of row.parts){
    const shown=p.n?Math.max(0,Math.min(left,p.n)):0;
-   p.el.style.visibility=(p.n?shown>0:percent>=.65)?'visible':'hidden';
-   if(p.n){p.el.style.strokeDashoffset=String(p.n-shown);if(shown>0)xy=p.el.getPointAtLength(shown);left-=shown;}else if(p.p&&percent>=.65)xy=p.p;
+   if(p.paint){const tip=p.paint(shown);if(tip)xy=tip;left-=shown;}else if(p.p){p.el.style.visibility=percent>=.65?'visible':'hidden';if(percent>=.65)xy=p.p;}
   }
  }
  $('point').style.visibility=lift?'hidden':'visible';
  $('point').setAttribute('cx',xy.x);$('point').setAttribute('cy',xy.y);
  if(now>=0)text(message);
- return now>=rows.length*beat+220;
+ return clock>=220;
 }
 function choose(ch,focus=false){k=ch;const url=new URL(location.href);url.searchParams.set('letter',ch);history.replaceState(null,'',url);board();if(focus)$('letters').querySelector('[aria-pressed=true]').focus();}
 $('upper').onclick=()=>choose(k.toUpperCase());$('lower').onclick=()=>choose(k.toLowerCase());
