@@ -10,3 +10,4 @@ button{font:inherit;font-weight:800;min-height:52px;border:2px solid #1b5144;bor
 [hidden]{display:none!important}
 
 #say{align-self:center;background:#184d40;color:#fff;min-width:185px}
+.curriculum-photo{width:42%;max-height:115px;object-fit:contain;vertical-align:middle}

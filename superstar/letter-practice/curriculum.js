@@ -49,9 +49,10 @@ function counts(n){
  for(let i=0;i<h;i++){const x=9+i%5*35,y=12+Math.floor(i/5)*35;s+=`<rect x="${x}" y="${y}" width="31" height="31" rx="3" fill="#f1d995" stroke="#6e4d26" stroke-width="1.3"/>`;for(let j=1;j<10;j++){s+=`<path d="M${x+3.1*j} ${y}v31M${x} ${y+3.1*j}h31" stroke="#9e824c" stroke-width=".43"/>`;}}
  for(let i=0;i<t;i++){const x=8+19*i,y=h?88:26;s+=`<rect x="${x}" y="${y}" width="15" height="73" rx="2" fill="#86bda3" stroke="#235446" stroke-width="1.2"/>`;for(let j=1;j<10;j++)s+=`<path d="M${x} ${y+j*7.3}h15" stroke="#38665b" stroke-width=".9"/>`;}
  for(let i=0;i<o;i++)s+=`<circle cx="${12+i*19}" cy="${h&&t?176:t?122:106}" r="7.5" fill="#efb244" stroke="#785711" stroke-width="1.8"/>`;
- if(n===0)s='<ellipse cx="95" cy="90" rx="77" ry="46" fill="#fff" stroke="#27618e" stroke-width="4"/><ellipse cx="95" cy="90" rx="60" ry="33" fill="none" stroke="#7ca0b4" stroke-width="2"/>';
+ if(n===0)return photo('curriculum-audio/empty-plate.webp','Empty plate: zero');
  return wrap(190,190,s,n===0?'Empty plate: zero':h+' hundreds, '+t+' tens, '+o+' ones');
 }
+function photo(src,alt){return '<img class="curriculum-photo" src="'+src+'" alt="'+alt+'">';}
 function plain(n){return n.replace(/[&<>]/g,d=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[d]));}
 function draw(){
  if(!list.length)return;
@@ -70,7 +71,8 @@ function draw(){
  }
  const i=at, label=key==='world-money'?['Japan: yen','China: yuan','Euro area: euros','United Kingdom: pounds'][i]:key==='hk-money'?['Egg waffle','Lemon tea','Snack set'][i]:['Short walk','Longer walk','Park walk','Practice route'][i];
  by('picture').innerHTML='<p class="practice-tag"><strong>'+label+'</strong><br>'+plain(value)+'</p>';
- by('model').innerHTML='<p class="price">'+plain(value)+'</p>';
+ if(key==='hk-money')by('picture').innerHTML+=photo(i===1?'vocab/lemon-tea.jpg':'curriculum-audio/one-waffle.webp',i===1?'Lemon tea':'Egg waffle')+(i===2?photo('vocab/lemon-tea.jpg','Lemon tea'):'');
+ by('model').innerHTML=key==='metric'?wrap(520,175,guide(23,88,473,69)+ink(value,40,88,71)+guide(23,155,473,53),value+' on handwriting lines'):'<p class="price">'+plain(value)+'</p>';
  by('message').textContent='Practice example. Copy the whole '+(key==='metric'?'distance.':'price.');
 }
 by('previous').onclick=()=>{if(at>0){--at;draw();}};by('next').onclick=()=>{if(at+1<list.length){++at;draw();}};draw();
