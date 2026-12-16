@@ -13,6 +13,7 @@ const bookID=new URL(location.href).searchParams.get('book');
 const match=bookID&&typeof bookletGuide!=='undefined'&&own(bookletGuide,bookID)?bookletGuide[bookID]:null;
 const heading=$('booklet-match');
 if(match&&heading){heading.hidden=false;heading.textContent='Booklet '+match[0]+' • '+match[2]+' — '+match[1]+'. Use this page to check letter formation.';}
+const hkLink=$('hk-vocab-link');if(match&&hkLink)hkLink.href='vocabulary.html?book='+encodeURIComponent(bookID);
 const pics=$('booklet-pictures');if(pics&&match&&typeof pictureData!=='undefined'&&Object.hasOwn(pictureData,match[0])){pics.hidden=false;pics.href='pictures.html?book='+encodeURIComponent(bookID);}
 if(requested.length===1&&own(models,requested[0]))k=requested[0];
 else if(match?.[3]?.length&&own(models,match[3][0]))k=match[3][0];
@@ -92,7 +93,7 @@ function drawVoice(t,d){
 $('bilingual').onclick=async()=>{
  if(player){stop('Stopped.');return;}
  const d=study[k];if(!d||d.approvedExisting2E)return;
- stop();const epoch=++token,m=new Audio('bilingual-audio/'+d.audio+(d.voice==='English only'?'?v=cy-only-1':''));player=m;$('bilingual').textContent='Stop';
+ stop();const epoch=++token,m=new Audio('bilingual-audio/'+d.audio+'?v=20261216smooth1');player=m;$('bilingual').textContent='Stop';
  m.onended=()=>{if(player!==m)return;drawVoice(d.phaseMs.end,d);stop('Now try the letter.');};
  m.onerror=()=>{if(player===m)stop('Audio could not play.');};
  function tick(){if(player!==m||token!==epoch)return;drawVoice(m.currentTime*1000,d);raf=requestAnimationFrame(tick);}

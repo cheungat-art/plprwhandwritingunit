@@ -89,7 +89,7 @@ $('hear-pair').onclick=async()=>{
  $('hear-pair').textContent='Stop';
  async function run(i){
   if(generation!==g)return;
-  const d=clips[i],a=new Audio('bilingual-audio/'+d.audio+(d.voice==='English only'?'?v=cy-only-1':''));voice=a;
+  const d=clips[i],a=new Audio('bilingual-audio/'+d.audio+'?v=20261216smooth1');voice=a;
   a.onended=()=>{if(g!==generation||voice!==a)return;drawPairVoice(i,d.phaseMs.end,d);if(i===0){run(1);}else{cancel('Look at both letters. Now copy them.');}};
   a.onerror=()=>{if(g===generation)cancel('Audio could not play.');};
   function f(){if(g!==generation||voice!==a)return;drawPairVoice(i,a.currentTime*1000,d);raf=requestAnimationFrame(f);}
