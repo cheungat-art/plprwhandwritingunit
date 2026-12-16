@@ -56,6 +56,7 @@ function setup(ch,focus=false){
 }
 $('watch').onclick=()=>{
  if(running){cancel('Stopped. Tap Watch both to replay.');return;}
+ if(voice)cancel();
  running=true;const token=++generation,start=performance.now();$('watch').textContent='Stop';draw(-1);
  function tick(t){if(token!==generation)return;if(draw(t-start-220)){cancel('Look at both letters. Now copy the pair.');return;}raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
 };

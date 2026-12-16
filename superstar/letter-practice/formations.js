@@ -58,7 +58,7 @@ function draw(now){
 function choose(ch,focus=false){k=ch;const url=new URL(location.href);url.searchParams.set('letter',ch);history.replaceState(null,'',url);board();if(focus)$('letters').querySelector('[aria-pressed=true]').focus();}
 $('upper').onclick=()=>choose(k.toUpperCase());$('lower').onclick=()=>choose(k.toLowerCase());
 $('slow').onclick=()=>{slower=!slower;$('slow').setAttribute('aria-pressed',String(slower));if(active){stop();$('watch').click();}};
-$('watch').onclick=()=>{if(active){stop('Stopped. Tap Watch to replay.');return;}if(!model)return;
+$('watch').onclick=()=>{if(active){stop('Stopped. Tap Watch to replay.');return;}if(!model)return; if(player)stop();
  active=true;const el=++token,start=performance.now();$('watch').textContent='Stop';draw(-1);text('Start at the dot.');
  function tick(t){if(el!==token)return;if(draw(t-start-350)){stop('Now try the letter.');return;}raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
 };
