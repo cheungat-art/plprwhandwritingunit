@@ -15,7 +15,7 @@ function board(){
   const b=document.createElement('button');b.type='button';b.textContent=ch;b.setAttribute('aria-label',(lower?'Lowercase ':'Capital ')+ch);b.setAttribute('aria-pressed',String(ch===k));
   b.onclick=()=>choose(ch,true);$('letters').append(b);
  }
- $('guide').replaceChildren();$('ink').replaceChildren();$('note').textContent=model?.note||'Silent formation review. Bilingual playback is available in the separate 2E lesson.';
+ $('guide').replaceChildren();$('ink').replaceChildren();$('note').textContent=model?.note||(lower?'The yellow band shows small-letter height.':'The thin line shows small-letter height, not where a capital crossbar goes.');
  $('watch').disabled=!model;if(!model){text('Formation still under review.');return;}
  $('sheet').setAttribute('viewBox',model.v.join(' '));const [left,top,right,base]=model.lines;
  $('guide').append(make('rect',{x:left,y:top,width:right-left,height:base-top,fill:'#f7e8ab'}));
