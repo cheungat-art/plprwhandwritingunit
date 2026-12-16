@@ -9,7 +9,12 @@ function endVoice(){
 }
 const make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [x,y] of Object.entries(a))e.setAttribute(x,y);return e;};
 const requested=new URL(location.href).searchParams.getAll('letter');
+const bookID=new URL(location.href).searchParams.get('book');
+const match=bookID&&typeof bookletGuide!=='undefined'&&own(bookletGuide,bookID)?bookletGuide[bookID]:null;
+const heading=$('booklet-match');
+if(match&&heading){heading.hidden=false;heading.textContent='Booklet '+match[0]+' • '+match[2]+' — '+match[1]+'. Use this page to check letter formation.';}
 if(requested.length===1&&own(models,requested[0]))k=requested[0];
+else if(match?.[3]?.length&&own(models,match[3][0]))k=match[3][0];
 const text=t=>{if($('cue').textContent!==t)$('cue').textContent=t;};
 function stop(status){endVoice();token++;active=false;cancelAnimationFrame(raf);$('watch').textContent='Watch';if(status)text(status);}
 function board(){
