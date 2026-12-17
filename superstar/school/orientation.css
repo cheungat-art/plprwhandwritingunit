@@ -1,0 +1,16 @@
+/* Advisory only: no overlay, focus changes, forced rotation, or hidden pupil controls. */
+.orientation-tip{display:none}
+@media (orientation:portrait) and (min-width:650px){
+ .orientation-tip{display:block;margin:.22rem 0 0;color:#24483d;font:700 clamp(14px,1.8vw,18px)/1.2 system-ui,sans-serif}
+ .gallery header>.orientation-tip,.hk header>.orientation-tip{grid-column:2}
+}
+/* The old single-letter review used oversized gaps and spilled off a 9.7-inch iPad. */
+@media (orientation:landscape) and (min-width:800px) and (min-height:510px){
+ .orientation-classic-single main{row-gap:clamp(5px,.8svh,10px);padding-block:clamp(7px,1.05svh,14px)}
+}
+/* Fit the two old review pages when browser controls reduce landscape height. */
+@media (orientation:landscape) and (min-width:800px) and (min-height:510px) and (max-height:680px){
+ .orientation-classic-single .board svg{height:clamp(150px,calc(100svh - 424px),255px)}
+ .orientation-classic-pairs main{row-gap:6px;padding-block:8px}
+ .orientation-classic-pairs .board svg{height:clamp(155px,calc(100svh - 412px),260px)}
+}
