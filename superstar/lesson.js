@@ -19,18 +19,18 @@ let raf=0,playing=false,gen=0;
 function draw(ms){
  const pass=ms>=model.clockMs.SilentCopy?'silent':ms>=model.clockMs.Cantonese?'yue-HK':'en-GB';
  const beats=model.beats.filter(b=>b.passName===pass);
- let xy={x:g.dot[0],y:g.dot[1]},pair=beats[0]?.captions??['Copy silently.','靜靜噉跟住寫。'];
+ let xy={x:g.dot[0],y:g.dot[1]},caption=beats[0]?.captions[0]??'Copy silently.';
  for(const v of beats){
-  if(ms>=v.startMs)pair=v.captions;
+  if(ms>=v.startMs)caption=v.captions[0];
   if(v.segment===null)continue;
   const j=v.segment,h=Math.max(0,Math.min(1,(ms-v.startMs)/(v.endMs-v.startMs))),p=paths[j],l=length[j];
   p.style.visibility=h>0&&j!==g.holdOnlySegment?'visible':'hidden';
   if(h>0&&j!==g.holdOnlySegment){p.style.strokeDasharray=l+' '+l;p.style.strokeDashoffset=l*(1-h);xy=p.getPointAtLength(l*h);}
  }
  $('dot').setAttribute('cx',xy.x);$('dot').setAttribute('cy',xy.y);
- if($('en').textContent!==pair[0])$('en').textContent=pair[0];
- if($('hk').textContent!==pair[1])$('hk').textContent=pair[1];
- if(playing)announce(pass==='yue-HK'?pair[1]:pair[0],pass==='yue-HK'?'yue-Hant-HK':'en-GB');
+ if(pass==='yue-HK')caption='Listen in Cantonese.';
+ if($('en').textContent!==caption)$('en').textContent=caption;
+ if(playing)announce(caption);
 }
 function stop(msg){gen++;playing=false;audio.pause();cancelAnimationFrame(raf);$('play').textContent='Watch and listen';if(msg){$('en').textContent=msg;announce(msg);}}
 $('play').onclick=async()=>{
@@ -41,4 +41,4 @@ $('play').onclick=async()=>{
 audio.onended=()=>{draw(model.clockMs.End);stop('Now try it in your booklet.');};
 audio.onerror=()=>stop('Audio could not play. Try again.');
 window.addEventListener('pagehide',()=>stop());
-draw(0);$('en').textContent='English, then Cantonese, then silent copy.';$('hk').textContent='先聽英文，再聽廣東話，最後靜靜噉跟住寫。';
+draw(0);$('en').textContent='English, then Cantonese, then silent copy.';

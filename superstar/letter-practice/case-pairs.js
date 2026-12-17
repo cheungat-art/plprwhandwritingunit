@@ -45,8 +45,8 @@ function pairClip(letter){
  if(!d?.approvedExisting2E)return d&&{...d,src:'bilingual-audio/'+d.audio+'?v=20261216smooth1'};
  const legacy=typeof audioModels==='undefined'?null:audioModels[letter];
  if(!legacy)return null;
- const phases=(pass,i)=>legacy.beats.filter(b=>b.passName===pass&&b.segment!==null).map(b=>({startMs:b.startMs,endMs:b.endMs,caption:b.captions[i]}));
- return {src:'../'+legacy.recording,phaseMs:{english:legacy.clockMs.English,cantonese:legacy.clockMs.Cantonese,silent:legacy.clockMs.SilentCopy,end:legacy.clockMs.End},english:phases('en-GB',0),cantonese:phases('yue-HK',1),silent:phases('silent',0)};
+ const phases=pass=>legacy.beats.filter(b=>b.passName===pass&&b.segment!==null).map(b=>({startMs:b.startMs,endMs:b.endMs,caption:b.captions[0]}));
+ return {src:'../'+legacy.recording,phaseMs:{english:legacy.clockMs.English,cantonese:legacy.clockMs.Cantonese,silent:legacy.clockMs.SilentCopy,end:legacy.clockMs.End},english:phases('en-GB'),cantonese:phases('yue-HK'),silent:phases('silent')};
 }
 function setup(ch,focus=false){
  cancel();key=ch;
@@ -74,10 +74,10 @@ function drawPairVoice(i,t,d){
  const phase=t>=d.phaseMs.silent?'silent':d.phaseMs.cantonese!==null&&t>=d.phaseMs.cantonese?'cantonese':'english';
  const bs=d[phase],side=seq[i],sheet=$('point').ownerSVGElement;
  sheet.dataset.phase=phase;sheet.dataset.case=i===0?'capital':'lowercase';
- let cursor=side.dot,hiding=false, caption=phase==='cantonese'?'聽廣東話':phase==='silent'?'Copy silently.':'Listen in English.';
+ let cursor=side.dot,hiding=false, caption=phase==='cantonese'?'Listen in Cantonese.':phase==='silent'?'Copy silently.':'Listen in English.';
  for(const [j,row] of side.out.entries()){
   const b=bs[j],z=Math.min(1,Math.max(0,(t-b.startMs)/(b.endMs-b.startMs)));let n=z*row.paths.reduce((a,v)=>a+v.n,0);
-  if(t>=b.startMs){caption=b.caption;}
+  if(t>=b.startMs&&phase!=='cantonese')caption=b.caption;
   if(t>=b.endMs&&bs[j+1]&&t<bs[j+1].startMs){
     const q=row.paths.at(-1),w=side.out[j+1]?.paths.find(p=>p.n);
     if(q?.end&&w?.start&&Math.hypot(q.end.x-w.start.x,q.end.y-w.start.y)>1.2)hiding=true;

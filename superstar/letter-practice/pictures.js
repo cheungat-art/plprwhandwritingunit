@@ -31,11 +31,12 @@ by('hear').onclick=async()=>{
  try{await a.play();}catch{if(activeAudio===a)stopAudio('Recording could not play.');}
 };
 window.addEventListener('pagehide',()=>stopAudio());
-const initial=Number(query.get('page'));if(initial>0){const ix=cards.findIndex(r=>Number(r[0])===initial);if(ix>=0)i=ix;}
+const pageRequested=query.has('page'), requested=query.get('page'); const exact=pageRequested?cards.findIndex(([page])=>page===requested):-1; if(exact>=0)i=exact;
 function draw(){
- if(!cards.length){by('empty').hidden=false;return;}
+ if(pageRequested&&exact<0){by('cards').hidden=true;by('empty').textContent=matches?'Use the pictures in your workbook for this page.':'Open the app from your workbook QR code.';by('empty').hidden=false;if(matches)by('back').textContent='Back to this booklet';by('gallery-instructions').hidden=true;return;} if(!cards.length){by('empty').hidden=false;by('gallery-instructions').hidden=true;return;}
  by('cards').hidden=false;
  const [page,[asset,caption]]=cards[i];
+ by('cards').classList.toggle('print-picture',asset.startsWith('print-'));
  stopAudio();
  cue=galleryAudio[galleryVocab[matches[0]+':'+page]]||null;
  by('hear').hidden=!cue;

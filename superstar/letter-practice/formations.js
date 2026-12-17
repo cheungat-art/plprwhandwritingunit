@@ -5,7 +5,6 @@ const phaseText={english:'Listen in English.',cantonese:'Listen in Cantonese.',s
 function endVoice(){
  if(player){player.pause();player=null;}
  if($('bilingual'))$('bilingual').textContent=(study[k]?.voice==='English only'?'Play English':'Play English and Cantonese');
- if($('cue-hk'))$('cue-hk').textContent='';
 }
 const make=(tag,a)=>{const e=document.createElementNS(ns,tag);for(const [x,y] of Object.entries(a))e.setAttribute(x,y);return e;};
 const requested=new URL(location.href).searchParams.getAll('letter');
@@ -73,12 +72,12 @@ $('watch').onclick=()=>{if(active){stop('Stopped. Tap Watch to replay.');return;
 };
 function drawVoice(t,d){
  const phase=t>=d.phaseMs.silent?'silent':d.phaseMs.cantonese!==null&&t>=d.phaseMs.cantonese?'cantonese':'english';
- let xy={x:model.dot[0],y:model.dot[1]},tip=phaseText[phase],hk='',hide=false;
+ let xy={x:model.dot[0],y:model.dot[1]},tip=phaseText[phase],hide=false;
  const bs=d[phase]; $('sheet').dataset.phase=phase;
  for(const [i,r] of rows.entries()){
    const b=bs[i],z=Math.max(0,Math.min(1,(t-b.startMs)/(b.endMs-b.startMs)));
    let n=z*r.parts.reduce((a,c)=>a+c.n,0);
-   if(t>=b.startMs){if(phase==='cantonese')hk=b.caption;else tip=b.caption;}
+   if(t>=b.startMs&&phase!=='cantonese')tip=b.caption;
    if(t>=b.endMs&&bs[i+1]&&t<bs[i+1].startMs){
     const x=r.parts.at(-1),y=rows[i+1]?.parts.find(p=>p.n);
     if(x?.end&&y?.start&&Math.hypot(x.end.x-y.start.x,x.end.y-y.start.y)>1.2)hide=true;
@@ -90,7 +89,6 @@ function drawVoice(t,d){
    }
  }
  $('point').style.visibility=hide?'hidden':'visible';$('point').setAttribute('cx',xy.x);$('point').setAttribute('cy',xy.y);text(tip);
- if($('cue-hk').textContent!==hk)$('cue-hk').textContent=hk;
 }
 $('bilingual').onclick=async()=>{
  if(player){stop('Stopped.');return;}
