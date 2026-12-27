@@ -1,0 +1,8 @@
+{
+for(const cue of [{"edition": "standard", "book": "3i", "page": 5, "row": 1, "text": "Where is the library?", "clip": "sh-ukcy-c5e873bb471.mp3", "cantoneseAt": 2.804, "copyAt": 4.459625}, {"edition": "long", "book": "5j", "page": 4, "row": 1, "text": "Put your umbrella here.", "clip": "sh-ukcy-fcd83fa799b.mp3", "cantoneseAt": 3.029, "copyAt": 4.7629166666666665}, {"edition": "long", "book": "5c", "page": 13, "row": 1, "text": "wet cloth", "clip": "sh-ukcy-a3-6a76438f97f.mp3", "cantoneseAt": 1.904, "copyAt": 3.3695416666666667}, {"edition": "long", "book": "5e", "page": 14, "row": 2, "text": "a cricket bat", "clip": "sh-ukcy-a3-f2aa45e5e7a.mp3", "cantoneseAt": 2.429, "copyAt": 4.065708333333333}, {"edition": "long", "book": "5h", "page": 12, "row": 2, "text": "my water bottle", "clip": "sh-ukcy-a3-e42a034a9d4.mp3", "cantoneseAt": 2.704, "copyAt": 4.024791666666666}, {"edition": "long", "book": "5i", "page": 13, "row": 3, "text": "a piano", "clip": "sh-ukcy-a3-c83eb04742f.mp3", "cantoneseAt": 2.254, "copyAt": 3.6588333333333334}, {"edition": "standard", "book": "5j-extended", "page": 21, "row": 1, "text": "Use the stairs.", "clip": "sh-ukcy-a3-d2a30482596.mp3", "cantoneseAt": 2.579, "copyAt": 3.7605416666666667}]){
+ const lesson=teaching[cue.edition][cue.book].lessons[cue.page];
+ const index=lesson.rows.findIndex((r,i)=>(r.row||i+1)===cue.row);
+ const r=lesson.rows[index]; if(!r||r.text!==cue.text||(!r.silent&&r.pairedTrack))throw Error('Audio target changed: '+cue.text);
+ const {silent,silentWatch,track,...keep}=r;
+ lesson.rows[index]={...keep,pairedTrack:cue.clip,cantoneseAt:cue.cantoneseAt,copyAt:cue.copyAt,highlightAtCopy:true};
+}}

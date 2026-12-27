@@ -1,0 +1,1 @@
+const plate5k=paperReview.standard["5k"][26].bridge[0];Object.assign(plate5k,{"quantity": "5k-print/p26-1-art.webp", "model": "5k-print/p26-2-model.webp"});

@@ -1,0 +1,8 @@
+{
+for(const cue of [{"edition": "standard", "book": "3i", "page": 6, "row": 1, "text": "Look! A turtle.", "clip": "sh-ukcy-sent-88cbb918d99.mp3", "cantoneseAt": 2.554, "copyAt": 4.477166666666666}, {"edition": "standard", "book": "3i", "page": 7, "row": 1, "text": "I can see the bus.", "clip": "sh-ukcy-sent-ab09456284a.mp3", "cantoneseAt": 2.629, "copyAt": 4.196}, {"edition": "standard", "book": "3i", "page": 8, "row": 1, "text": "Where is the ball?", "clip": "sh-ukcy-sent-3871ce5b0f8.mp3", "cantoneseAt": 2.604, "copyAt": 4.032166666666667}, {"edition": "standard", "book": "3i", "page": 8, "row": 2, "text": "It is in the box.", "clip": "sh-ukcy-sent-e08f5c7f64c.mp3", "cantoneseAt": 2.604, "copyAt": 3.923791666666667}, {"edition": "standard", "book": "3i", "page": 9, "row": 1, "text": "I can hear the bell.", "clip": "sh-ukcy-sent-ee299de8ed9.mp3", "cantoneseAt": 1.829, "copyAt": 3.3520416666666666}, {"edition": "standard", "book": "4j", "page": 12, "row": 2, "text": "The bag is under the seat.", "clip": "sh-ukcy-sent-557d3e68d89.mp3", "cantoneseAt": 3.054, "copyAt": 5.118333333333333}, {"edition": "long", "book": "5j-extended", "page": 27, "row": 1, "text": "See you tomorrow.", "clip": "sh-ukcy-sent-002509da790.mp3", "cantoneseAt": 2.479, "copyAt": 3.4625}]){
+ const lesson=teaching[cue.edition][cue.book].lessons[cue.page];
+ const index=lesson.rows.findIndex((r,i)=>(r.row||i+1)===cue.row);
+ const r=lesson.rows[index]; if(!r||r.text!==cue.text||(!r.silent&&r.pairedTrack))throw Error('Audio target changed: '+cue.text);
+ const {silent,silentWatch,track,...keep}=r;
+ lesson.rows[index]={...keep,pairedTrack:cue.clip,cantoneseAt:cue.cantoneseAt,copyAt:cue.copyAt,highlightAtCopy:true};
+}}

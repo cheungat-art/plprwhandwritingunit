@@ -1,0 +1,1 @@
+'use strict'; (paperReview.standard['5f'] ||= {})[13]={type:'shapes',targets:['A','a','B','b','C','c'],instruction:'Choose a letter.',bilingual:true,stopOnToggle:true};

@@ -1,0 +1,8 @@
+{
+for(const cue of [{"edition": "long", "book": "4c", "page": 11, "row": 1, "text": "cap", "clip": "sh-ukcy-release-a6bd2cc4dfd.mp3", "cantoneseAt": 0.854, "copyAt": 2.129375}, {"edition": "long", "book": "4d", "page": 22, "row": 1, "text": "The bag is by the box.", "clip": "sh-ukcy-release-d792f0d1c56.mp3", "cantoneseAt": 1.804, "copyAt": 3.6722083333333333}, {"edition": "long", "book": "5c", "page": 9, "row": 1, "text": "Walk around the puddle.", "clip": "sh-ukcy-release-6458ca7a9f9.mp3", "cantoneseAt": 1.724, "copyAt": 3.909625}, {"edition": "long", "book": "5d", "page": 5, "row": 1, "text": "bookmark", "clip": "sh-ukcy-release-8d06a8e4179.mp3", "cantoneseAt": 0.8340000000000001, "copyAt": 2.1065833333333335}, {"edition": "long", "book": "5d", "page": 15, "row": 1, "text": "Walk with your book.", "clip": "sh-ukcy-release-9bc540b4650.mp3", "cantoneseAt": 1.534, "copyAt": 3.874875}, {"edition": "long", "book": "5f", "page": 3, "row": 1, "text": "tram stop", "clip": "sh-ukcy-release-56b0f8285b8.mp3", "cantoneseAt": 1.304, "copyAt": 2.627625}, {"edition": "long", "book": "5f", "page": 14, "row": 1, "text": "one empty box", "clip": "sh-ukcy-release-c74e8db09fb.mp3", "cantoneseAt": 1.6340000000000001, "copyAt": 2.919958333333333}]){
+ const lesson=teaching[cue.edition][cue.book].lessons[cue.page];
+ const index=lesson.rows.findIndex((r,i)=>(r.row||i+1)===cue.row);
+ const r=lesson.rows[index]; if(!r||r.text!==cue.text||(!r.silent&&r.pairedTrack))throw Error('Audio target changed: '+cue.text);
+ const {silent,silentWatch,track,...keep}=r;
+ lesson.rows[index]={...keep,pairedTrack:cue.clip,cantoneseAt:cue.cantoneseAt,copyAt:cue.copyAt,highlightAtCopy:true};
+}}

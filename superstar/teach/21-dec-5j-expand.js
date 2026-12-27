@@ -1,0 +1,8 @@
+{
+const book=teaching.long['5j'];
+if(!book||book.lessons[22]?.rows?.[0]?.text!=='Take the lift.')throw Error('5J print routes changed');
+for(const [key,rows] of Object.entries({"18": [{"text": "Turn the handle.", "row": 1, "model": "5j-expansion/p18-model.webp", "activityArt": "5j-expansion/p18.webp", "silentWatch": true, "pencil": true}], "19": [{"text": "Keep one hand on the rail.", "row": 1, "model": "5j-expansion/p19-model.webp", "activityArt": "5j-expansion/p19.webp", "silentWatch": true, "pencil": true}], "20": [{"text": "Put the book in the tray.", "row": 1, "model": "5j-expansion/p20-model.webp", "activityArt": "5j-expansion/p20.webp", "silentWatch": true, "pencil": true}], "21": [{"text": "Put the pencil in the pot.", "row": 1, "model": "5j-expansion/p21-model.webp", "activityArt": "5j-expansion/p21.webp", "silentWatch": true, "pencil": true}], "24": [{"text": "Sit at this table.", "row": 1, "model": "5j-expansion/p24-model.webp", "activityArt": "5j-expansion/p24.webp", "silentWatch": true, "pencil": true}], "25": [{"text": "Slide your chair in.", "row": 1, "model": "5j-expansion/p25-model.webp", "activityArt": "5j-expansion/p25.webp", "silentWatch": true, "pencil": true}], "26": [{"text": "Turn right here.", "row": 1, "model": "5j-expansion/p26-model.webp", "activityArt": "5j-expansion/p26.webp", "silentWatch": true, "pencil": true}], "27": [{"text": "Use this door to leave.", "row": 1, "model": "5j-expansion/p27-model.webp", "activityArt": "5j-expansion/p27.webp", "silentWatch": true, "pencil": true}]})){
+ if(book.lessons[key]&&book.lessons[key].type!=='paper')throw Error('5J active folio already in use: '+key);
+ book.lessons[key]={type:'listen',rows};
+}
+}

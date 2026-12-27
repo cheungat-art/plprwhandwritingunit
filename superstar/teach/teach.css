@@ -1,0 +1,158 @@
+:root{font:clamp(15px,2.15vw,22px)/1.35 system-ui,sans-serif;--ink:#102b2b;--yellow:#ffdf6c}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;min-width:0;display:grid;grid-template-rows:auto 1fr auto;background:#fff;color:var(--ink)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem clamp(.75rem,4vw,2rem);font-weight:700}header{border-bottom:1px solid #c8d0c9}
+main{display:grid;place-items:center;text-align:center;min-width:0;padding:clamp(.4rem,3vw,1.4rem)}main>div{width:min(100%,920px)}
+#glyph{font-size:min(31vh,43vw);line-height:1.01;font-weight:700} #targets{display:grid;justify-content:center;gap:.3em;padding:.28em}
+.target{font-size:clamp(1.2rem,4.8vw,3.15rem);font-weight:650;white-space:pre-line;line-height:1.17;color:var(--ink);width:100%;background:none;border-color:transparent;padding:.15em .32em}
+.target[data-active=true]{background:var(--yellow);border-color:#795803}.target:disabled{opacity:1}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:60px;min-width:168px;margin:.55em 0 .12em;padding:.45em .85em;background:#143c38;color:#fff;border:2px solid #143c38;border-radius:12px;font-size:clamp(1.13rem,3.5vw,2rem);font-weight:750;text-decoration:none}
+button{cursor:pointer;color:var(--ink);background:white;border:1px solid #71847f;border-radius:8px;min-height:44px;min-width:48px;font:inherit;padding:.3rem .7rem}
+button:disabled{cursor:default}footer button:disabled{opacity:.45}button:focus-visible,a:focus-visible{outline:4px solid #1569be;outline-offset:4px}#playState{height:1.4em;margin:.3em 0;font-size:.94rem}
+dialog{width:min(94vw,680px);max-height:85svh;overflow:auto;border:2px solid var(--ink);border-radius:14px;padding:1rem;color:var(--ink)}dialog::backdrop{background:#1119}dialog h2{margin:0 0 .5rem}#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:.5rem}dialog form{margin-top:1em}
+@media (max-height:440px){header,footer{padding:.3rem .75rem}.target{font-size:clamp(1.05rem,5vh,1.65rem)}.big{min-height:44px}main{padding:.25rem}}
+#example-art{width:auto;max-width:min(100%,23rem);height:clamp(86px,24svh,235px);object-fit:contain;margin:.12rem auto;display:block}
+@media(max-height:440px){#example-art{height:118px}}
+dialog label{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin:.3em .4em .65em 0}dialog select{font:inherit;min-height:44px;max-width:100%}
+.target{margin:0}
+#speech{align-self:center}
+#marks-title{font-size:clamp(1.35rem,3.7vw,2.55rem);line-height:1.1;margin:0 0 .4rem}
+#marks-canvas{width:100%;height:clamp(142px,45svh,360px);display:block;background:#fff}
+@media(max-height:440px){#marks-canvas{height:37svh}#marks-title{font-size:1.2rem}#playState{margin:.12em 0}}
+@media(max-height:440px){#marks-canvas{height:32svh}}
+
+.visible-copy-model{display:block;object-fit:contain;height:clamp(73px,16svh,150px);max-width:100%;margin:0 auto}#playState{min-height:1.4em;height:auto}
+
+/* Keep the picture, copy target and controls visible on a phone turned sideways. */
+@media (orientation:landscape) and (max-height:440px) {
+  #speech:has(#example-art:not([hidden])) {
+    display:grid;
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:"art targets" "art listen" "art status";
+    align-items:center;
+    justify-items:center;
+    column-gap:clamp(.4rem,2vw,1rem);
+    width:min(96%,920px);
+  }
+  #speech #example-art:not([hidden]) {
+    grid-area:art;
+    width:100%;
+    max-width:100%;
+    height:clamp(105px,47svh,196px);
+    margin:0;
+  }
+  #speech #targets {grid-area:targets;width:100%;min-width:0;padding:.2rem;}
+  #speech:has(#example-art:not([hidden])) #hear {
+    grid-area:listen;margin:.18rem 0;min-height:44px;
+    padding:.28rem .6rem;font-size:clamp(1rem,3vw,1.22rem);
+  }
+  #speech:has(#example-art:not([hidden])) #playState {
+    grid-area:status;margin:.2rem 0;font-size:.88rem;
+  }
+  #speech:has(#example-art:not([hidden])) .visible-copy-model {
+    height:clamp(52px,19svh,90px);
+  }
+}
+
+/* On a landscape tablet the scene and reading model sit side by side. */
+@media (orientation:landscape) and (min-height:441px) {
+  #speech:has(#example-art:not([hidden])) {
+    display:grid;
+    width:min(100%,1200px);
+    grid-template-columns:minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:"art targets" "art listen" "art status";
+    grid-template-rows:auto auto auto;
+    align-items:center;
+    align-content:center;
+    justify-items:center;
+    column-gap:clamp(.8rem,2.5vw,2rem);
+  }
+  #speech #example-art:not([hidden]) {
+    grid-area:art;
+    width:100%;
+    max-width:100%;
+    height:clamp(155px,46svh,445px);
+    margin:0;
+  }
+  #speech:has(#example-art:not([hidden])) #targets {
+    grid-area:targets;width:100%;min-width:0;
+  }
+  #speech:has(#example-art:not([hidden])) .target {
+    font-size:clamp(1.25rem,4vw,2.6rem);
+  }
+  #speech:has(#example-art:not([hidden])) #hear {grid-area:listen;}
+  #speech:has(#example-art:not([hidden])) #playState {grid-area:status;}
+}
+
+.copy-with-pencil{position:relative;padding-inline-start:1.35em}
+.copy-with-pencil::before{content:'✎';position:absolute;inset-inline-start:.24em;top:50%;transform:translateY(-50%);color:#304439;font-size:.85em;line-height:1}
+
+#marks-board.with-scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'title title' 'scene number';align-items:center;gap:clamp(.25rem,1.5vw,1rem)}
+.with-scene #marks-title{grid-area:title}.with-scene #marks-canvas{grid-area:number;background:transparent}.with-scene #marks-scene{grid-area:scene;width:100%;min-width:0;height:100%;max-height:clamp(128px,39svh,315px);object-fit:contain}
+@media (orientation:portrait){#marks-board.with-scene{grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'scene' 'number'}.with-scene #marks-canvas{height:26svh}.with-scene #marks-scene{height:20svh}}
+@media (orientation:landscape) and (max-height:440px){.with-scene #marks-canvas,.with-scene #marks-scene{height:28svh}}
+
+#hear-number-name{margin:.22em .35em;vertical-align:middle;font-weight:700}
+
+#speech:has(#example-art:not([hidden])) .visible-copy-model[src="4i-standard-models/p10.png"]{height:clamp(108px,30svh,195px)}
+
+/* Large full-width printed models for longer phrases and sentences. */
+@media(orientation:landscape){
+ #speech[data-wide="true"]:has(#example-art:not([hidden])){width:min(100%,1200px);grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "targets" "listen" "status";gap:.2em}
+ #speech[data-wide="true"] #example-art:not([hidden]){height:clamp(115px,25svh,260px);width:min(94%,850px);max-width:100%}
+ #speech[data-wide="true"] #targets{width:100%;padding:0}
+ #speech[data-wide="true"] .visible-copy-model{width:100%;height:clamp(83px,23svh,190px);max-height:23svh;object-fit:contain}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #speech[data-wide="true"] #example-art:not([hidden]){height:clamp(70px,23svh,102px)}
+ #speech[data-wide="true"] .visible-copy-model{height:clamp(57px,21svh,92px);max-height:21svh}
+ #speech[data-wide="true"] .target{padding:.02em .28em}
+ #speech[data-wide="true"] #playState{margin:.05em 0;min-height:1em}
+ #speech[data-wide="true"] #hear{margin:.02em 0}
+}
+
+/* Read whole multi-line functional text at a useful size in landscape.
+   Side-by-side leaves the available height for the actual printed model. */
+@media(orientation:landscape){
+ #speech[data-multiline="true"]:has(#example-art:not([hidden])){
+  width:min(100%,1200px);
+  grid-template-columns:minmax(0, 3fr) minmax(0, 7fr);
+  grid-template-areas:"art targets" "art listen" "art status";
+  gap:clamp(.3rem,1.3vw,1.2rem);
+ }
+ #speech[data-multiline="true"] #example-art:not([hidden]){
+  width:100%;height:clamp(125px,48svh,360px);max-width:100%;
+ }
+ #speech[data-multiline="true"] .visible-copy-model{
+  width:100%;height:clamp(125px,42svh,330px);max-height:42svh;object-fit:contain;
+ }
+ #speech[data-multiline="true"] .target{padding:.02em .20em .02em 1.15em}
+ #speech[data-multiline="true"] #hear{margin:.06em 0}
+ #speech[data-multiline="true"] #playState{margin:.05em 0;min-height:1em}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #speech[data-multiline="true"] #example-art:not([hidden]){height:clamp(106px,50svh,210px)}
+ #speech[data-multiline="true"] .visible-copy-model{height:clamp(92px,45svh,185px);max-height:45svh}
+}
+@media(orientation:landscape){
+ #speech[data-multiline="true"]:has(#example-art:not([hidden])) #targets{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch}
+ #speech[data-multiline="true"]:has(#example-art:not([hidden])) .visible-copy-model{width:100%;height:clamp(125px,42svh,330px);max-height:42svh;object-fit:contain}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #speech[data-multiline="true"]:has(#example-art:not([hidden])) .visible-copy-model{height:clamp(92px,45svh,185px);max-height:45svh}
+}
+
+/* Preserve a complete original strip on phones; on roomy landscape tablets
+   arrange each original scenario immediately beside its matching row. */
+#example-panels{display:none}
+@media (orientation:landscape) and (min-height:600px) and (min-width:850px){
+ #speech[data-panels="true"]:has(#example-art:not([hidden])){
+  grid-template-areas:"art targets" "listen listen" "status status";
+ }
+ #speech[data-panels="true"] #example-art:not([hidden]){display:none}
+ #speech[data-panels="true"] #example-panels{
+  display:grid;grid-area:art;grid-template-rows:repeat(var(--panel-count),minmax(0,1fr));
+  height:clamp(125px,42svh,330px);min-height:0;width:100%;gap:2px;align-self:center
+ }
+ .art-panel-cell{min-width:0;min-height:0;display:grid;place-items:center end;container-type:size}
+ .art-panel-crop{height:min(100cqh,calc(100cqw / var(--panel-aspect)));aspect-ratio:var(--panel-aspect);background-repeat:no-repeat;max-width:100%;max-height:100%}
+}
